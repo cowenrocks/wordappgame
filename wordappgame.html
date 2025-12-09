@@ -1,0 +1,326 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Question Word Explorers&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React and ReactDOM --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Babel for JSX --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes shake {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>25% { transform: translateX(-8px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>75% { transform: translateX(8px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-shake {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: shake 0.4s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeInUp {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(20px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-fade-in-up {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeInUp 0.5s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Disable text selection for app-like feel */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-sky-100 min-h-screen flex items-center justify-center p-2 md:p-4"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root" class="w-full max-w-3xl"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Icons (Inline SVGs to remove dependencies) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Icon = ({ path, className, size = 24, fill = "none" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>xmlns="http://www.w3.org/2000/svg"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>width={size}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>height={size}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>viewBox="0 0 24 24"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>fill={fill}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>stroke="currentColor"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeWidth="2"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeLinecap="round"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeLinejoin="round"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>className={className}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{path}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Icons = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>User: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"&gt;&lt;/path&gt;&lt;circle cx="12" cy="7" r="4"&gt;&lt;/circle&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>MapPin: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"&gt;&lt;/path&gt;&lt;circle cx="12" cy="10" r="3"&gt;&lt;/circle&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Clock: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;circle cx="12" cy="12" r="10"&gt;&lt;/circle&gt;&lt;polyline points="12 6 12 12 16 14"&gt;&lt;/polyline&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>HelpCircle: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;circle cx="12" cy="12" r="10"&gt;&lt;/circle&gt;&lt;path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"&gt;&lt;/path&gt;&lt;line x1="12" y1="17" x2="12.01" y2="17"&gt;&lt;/line&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>MessageCircle: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"&gt;&lt;/path&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Hammer: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;path d="M15 12l-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"&gt;&lt;/path&gt;&lt;path d="M17.64 15L22 10.64"&gt;&lt;/path&gt;&lt;path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25V7.86c0-.55-.45-1-1-1H14.14c-.83 0-1.64.32-2.25.92L9.64 10"&gt;&lt;/path&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Star: (props) =&gt; &lt;Icon {...props} fill={props.fill} path={&lt;polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"&gt;&lt;/polygon&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Play: (props) =&gt; &lt;Icon {...props} fill={props.fill} path={&lt;polygon points="5 3 19 12 5 21 5 3"&gt;&lt;/polygon&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>RotateCcw: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;path d="M1 4v6h6"&gt;&lt;/path&gt;&lt;path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"&gt;&lt;/path&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Volume2: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"&gt;&lt;/polygon&gt;&lt;path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"&gt;&lt;/path&gt;&lt;/&gt;} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Search: (props) =&gt; &lt;Icon {...props} path={&lt;&gt;&lt;circle cx="11" cy="11" r="8"&gt;&lt;/circle&gt;&lt;line x1="21" y1="21" x2="16.65" y2="16.65"&gt;&lt;/line&gt;&lt;/&gt;} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const QuestionWordsApp = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [gameState, setGameState] = React.useState('start');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [score, setScore] = React.useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [showFeedback, setShowFeedback] = React.useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [isCorrect, setIsCorrect] = React.useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [shaking, setShaking] = React.useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const questions = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 1, text: "______ is your best friend?", answer: "Who", type: "person", iconName: "User", options: ["Who", "Where", "Why"], hint: "We use this word for people!", color: "text-blue-500" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 2, text: "______ is your toy?", answer: "Where", type: "place", iconName: "MapPin", options: ["What", "Where", "When"], hint: "We use this word for places!", color: "text-red-500" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 3, text: "______ is that object?", answer: "What", type: "thing", iconName: "HelpCircle", options: ["Who", "What", "How"], hint: "We use this word for things!", color: "text-green-500" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 4, text: "______ do we eat lunch?", answer: "When", type: "time", iconName: "Clock", options: ["When", "Who", "What"], hint: "We use this word for time!", color: "text-purple-500" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 5, text: "______ are you crying?", answer: "Why", type: "reason", iconName: "MessageCircle", options: ["Where", "Why", "Who"], hint: "We use this word to ask for a reason!", color: "text-orange-500" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 6, text: "______ do you tie your shoes?", answer: "How", type: "method", iconName: "Hammer", options: ["Who", "When", "How"], hint: "We use this word to ask the way to do something!", color: "text-teal-500" }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleSpeak = (text) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if ('speechSynthesis' in window) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Cancel any ongoing speech to prevent backup</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>window.speechSynthesis.cancel();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const utterance = new SpeechSynthesisUtterance(text);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>utterance.rate = 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>utterance.pitch = 1.1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>window.speechSynthesis.speak(utterance);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const startGame = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setGameState('playing');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setCurrentQuestionIndex(0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setScore(0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>handleSpeak("Let's play Question Word Explorers!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleAnswer = (selectedOption) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const currentQuestion = questions[currentQuestionIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (selectedOption === currentQuestion.answer) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setIsCorrect(true);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setScore(score + 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setShowFeedback(true);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>handleSpeak("Great job! That is correct!");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setIsCorrect(false);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setShaking(true);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>handleSpeak("Oops, try again!");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; setShaking(false), 500);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const nextQuestion = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setShowFeedback(false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentQuestionIndex &lt; questions.length - 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setCurrentQuestionIndex(currentQuestionIndex + 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setGameState('end');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>handleSpeak(`You finished! You got ${score + 1} stars!`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>React.useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (gameState === 'playing') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const q = questions[currentQuestionIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const timer = setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>handleSpeak(`Question ${currentQuestionIndex + 1}. ${q.text.replace("______", "blank")}`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return () =&gt; clearTimeout(timer);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [currentQuestionIndex, gameState]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const getWordIcon = (word) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>switch(word) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Who': return &lt;Icons.User size={24} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Where': return &lt;Icons.MapPin size={24} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'When': return &lt;Icons.Clock size={24} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Why': return &lt;Icons.Search size={24} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'How': return &lt;Icons.Hammer size={24} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>default: return &lt;Icons.HelpCircle size={24} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const getColorForWord = (word) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>switch(word) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Who': return 'bg-blue-100 border-blue-400 text-blue-800';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Where': return 'bg-red-100 border-red-400 text-red-800';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'When': return 'bg-purple-100 border-purple-400 text-purple-800';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Why': return 'bg-orange-100 border-orange-400 text-orange-800';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'How': return 'bg-teal-100 border-teal-400 text-teal-800';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>default: return 'bg-green-100 border-green-400 text-green-800';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const renderQuestionIcon = (question) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const IconComponent = Icons[question.iconName];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return &lt;IconComponent size={48} className={question.color} /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-sky-300 relative w-full"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Header */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-sky-400 p-4 flex justify-between items-center text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 className="text-xl md:text-2xl font-bold tracking-wider drop-shadow-md"&gt;Word Explorers&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{gameState === 'playing' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex items-center space-x-2 bg-sky-500 px-4 py-2 rounded-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.Star className="text-yellow-300" fill="currentColor" size={20} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="font-bold text-xl"&gt;{score}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Start Screen */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{gameState === 'start' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="p-8 md:p-12 flex flex-col items-center justify-center space-y-8 text-center bg-sky-50 min-h-[50vh]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="bg-white p-6 rounded-full shadow-lg mb-4 animate-bounce"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.HelpCircle size={80} className="text-sky-500" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 className="text-3xl md:text-4xl font-extrabold text-slate-700 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Learn &lt;br/&gt; &lt;span className="text-sky-500"&gt;Question Words&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>onClick={startGame}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>className="group relative inline-flex items-center justify-center px-8 py-4 text-2xl font-bold text-white transition-all duration-200 bg-green-500 rounded-xl active:scale-95 shadow-[0_8px_0_rgb(22,163,74)] hover:shadow-[0_4px_0_rgb(22,163,74)] hover:translate-y-1"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="mr-3"&gt;&lt;Icons.Play fill="currentColor" size={24} /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Let's Play!</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Game Screen */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{gameState === 'playing' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="p-4 md:p-8 flex flex-col items-center min-h-[60vh]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{/* Progress */}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="w-full bg-slate-200 h-3 rounded-full mb-6 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-sky-400 h-full transition-all duration-500" style={{ width: `${((currentQuestionIndex) / questions.length) * 100}%` }}&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{/* Question Card */}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className={`w-full bg-amber-50 rounded-2xl border-4 border-amber-200 p-6 mb-6 relative shadow-sm ${shaking ? 'animate-shake' : ''}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>onClick={() =&gt; handleSpeak(questions[currentQuestionIndex].text.replace("______", "blank"))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>className="absolute top-2 right-2 p-2 bg-amber-200 hover:bg-amber-300 rounded-full transition-colors text-amber-700"</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Icons.Volume2 size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="flex flex-col items-center text-center space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="p-3 bg-white rounded-full shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{renderQuestionIcon(questions[currentQuestionIndex])}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="text-2xl md:text-4xl font-bold text-slate-700 leading-snug"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{questions[currentQuestionIndex].text.split("______").map((part, i, arr) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;React.Fragment key={i}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{part}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>{i &lt; arr.length - 1 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span className="inline-block w-24 border-b-4 border-dashed border-slate-400 mx-1 text-slate-400 relative top-1"&gt;?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/React.Fragment&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{/* Options */}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{!showFeedback ? (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{questions[currentQuestionIndex].options.map((option, idx) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>key={idx}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>onClick={() =&gt; handleAnswer(option)}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>className={`h-20 rounded-xl text-2xl font-bold shadow-[0_4px_0_rgba(0,0,0,0.1)] hover:translate-y-1 active:translate-y-2 transition-all flex flex-col items-center justify-center gap-1 border-b-4 ${getColorForWord(option)}`}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>{getWordIcon(option)}</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>{option}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="w-full flex flex-col items-center animate-fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="mb-4 p-4 bg-green-100 rounded-full border-4 border-green-400 animate-bounce"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;Icons.Star size={48} className="text-green-500" fill="currentColor" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="text-3xl font-bold text-green-600 mb-6"&gt;Correct!&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>onClick={nextQuestion}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>className="px-8 py-3 bg-sky-500 text-white rounded-xl text-xl font-bold shadow-[0_4px_0_rgb(14,165,233)] hover:translate-y-1 hover:bg-sky-400 transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>Next Question</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{!showFeedback &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p className="mt-6 text-slate-400 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Icons.HelpCircle size={18} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="text-sm"&gt;Hint: {questions[currentQuestionIndex].hint}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* End Screen */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{gameState === 'end' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="p-8 flex flex-col items-center justify-center space-y-6 text-center bg-yellow-50 min-h-[50vh]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex gap-2 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.Star size={40} className="text-yellow-400" fill="currentColor" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.Star size={56} className="text-yellow-400" fill="currentColor" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.Star size={40} className="text-yellow-400" fill="currentColor" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 className="text-4xl font-extrabold text-slate-800"&gt;Awesome!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border-2 border-slate-100 w-full max-w-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p className="text-slate-500 mb-1 uppercase tracking-widest text-xs font-bold"&gt;Your Score&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="text-5xl font-black text-sky-500"&gt;{score} / {questions.length}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>onClick={startGame}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>className="flex items-center gap-2 px-8 py-3 bg-sky-500 text-white rounded-xl text-xl font-bold shadow-[0_4px_0_rgb(14,165,233)] hover:translate-y-1 transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Icons.RotateCcw size={24} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Play Again</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;QuestionWordsApp /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
